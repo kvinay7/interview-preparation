@@ -138,7 +138,7 @@ Monitoring & Feedback
 | **Supervised Learning**         | **Labeled data**                            | Input + Correct Output → Model → Predicted Output            | Spam vs. non-spam, house-price prediction, disease classification     | **Classification** — predict a category; **Regression** — predict a numerical value |
 | **Unsupervised Learning**       | **Unlabeled data**                          | Model discovers patterns/structure in the data               | Customer segmentation, clustering, anomaly detection, topic discovery | Clustering, dimensionality reduction, pattern discovery                             |
 | **Semi-Supervised Learning**    | **Small labeled + large unlabeled dataset** | Model learns from both labeled and unlabeled data            | Speech recognition, image classification with limited labels          | Classification/prediction when labeled data is expensive                            |
-| **Reinforcement Learning (RL)** | **Experience + rewards/penalties**          | Agent → Action → Environment → State + Reward → Agent learns | Game-playing agents, robotics, sequential decision-making             | Sequential decision-making and control                                              |
+| **Reinforcement Learning (RL)** | **Experience + rewards/penalties**          | Agent (one who acts) → Action → Environment → State + Reward → Agent learns | Game-playing agents, robotics, sequential decision-making             | Sequential decision-making and control                                              |
 
 
 ### Advantages
@@ -842,12 +842,12 @@ A RAG system has an indexing pipeline that processes documents into searchable v
 
 ---
 
-<h1 align="center">Agentic Systems</h1>
+<h1 align="center">Agentic AI Systems</h1>
 
 ## What are Tools, Agents and MCP?
 
 - **Tools** — LangChain provides a framework to build tools (deterministic functions that perform a single, well-defined task) that extend LLMs' capabilities such as accessing live data, executing tasks, and interfacing with APIs
-- **Agents (LLMs)** — Can decide when and which tool to use based on user queries. Performs specific predefined tasks automatically
+- **AI Agent (one who acts)** — An AI agent combines an LLM core with planning and reasoning, memory, and tools to observe its external environment, make decisions, and perform actions such as tool calls, interactions, and responses to users.
 - **MCP (Model Context Protocol)** - MCP refers to the design pattern or strategy for managing the inputs (prompts, data, memory, tools, instructions) and outputs (responses, parsed results) that flow into and out of an LLM within a larger system.
 - **MCP Purpose:** Safe bridge between LLM reasoning and real-world tools. It prevents N×M integration complexity and creates a standardized tool invocation boundary while protecting enterprise systems from uncontrolled LLM behavior.
 
