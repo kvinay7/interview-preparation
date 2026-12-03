@@ -3,6 +3,12 @@
 ## 1. Business Logic Layer
 
 ### A. [Java](https://github.com/kvinay7/interview-preparation/blob/main/Java.md) & [Python](https://github.com/kvinay7/Programming-in-Python/blob/main/python_complete.docx)
+- [Introduction](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#introduction)
+- [Basics](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#basics)
+- [OOPs](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#object-oriented-programming-oop)
+- [Exceptions](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#exception-handling)
+- [Collections](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#collections-framework)
+- Advanced: Collections & Generics internals, Concurrency & JVM, File I/O, Java 8 & Beyond 
 
 ### B. [Data Structures](https://github.com/kvinay7/interview-preparation/blob/main/DSA.md) 
 - [Java for DSA](https://github.com/kvinay7/DSA/blob/main/Java.md)
