@@ -380,7 +380,7 @@ Abstraction in Java is a core concept in object-oriented programming (OOP) that 
 
 | Feature                        | Abstract Class                                  | [Interface](https://github.com/ashishps1/awesome-low-level-design/tree/main/oop/java/interfaces)                                     |
 |--------------------------------|------------------------------------------------|----------------------------------------------|
-| **Inheritance**                | A class can extend only one abstract class.    | A class can implement multiple interfaces.   |
+| **Inheritance**                | A class can extend only one abstract class.    | A class can implement multiple interfaces. Resolve conflicting methods explicitly via InterfaceName.super.method()   |
 | **Methods**                    | Can have both abstract and concrete methods. Supports static methods.  | Only abstract methods (Java 7 and earlier). Supports default and static methods (Java 8+). |
 | **Fields**                     | Can include instance variables with any access modifier. | Only `public static final` constants.        |
 | **Access Modifiers for Methods**| Can have `public`, `protected`, or `private`.  | All methods are implicitly `public`.         |
@@ -768,7 +768,7 @@ The primary purpose of `Optional` is to represent the possibility of absence of 
 - **Exception:** is an unwanted or unexpected event, which occurs during the execution of program, i.e. at run-time, that disrupts the normal flow of the program's instructions. Ex: Invalid user input, device failure, loss of network connection, physical limitations (out of disk memory), code errors, opening an unavailable file.
   
 -  **Exception Handling:** It is a mechanism to handle runtime errors such as ClassNotFoundException, IOException, SQLException, etc. If an exception has occured, the method creates an object known as exception object and hand it off to the JVM is called throwing an exception. The uncaught exceptions are automatically caught and handled by the java built-in exception handler.
-   -  Checked Exceptions (compile-time exceptions): `Exception`, IOException, SQLException, ClassNotFoundException, FileNotFoundException, DataAccessException, InstantiationException.
+   -  Checked Exceptions (compile-time exceptions): `Exception`, IOException, SQLException, ClassNotFoundException, FileNotFoundException, InstantiationException.
    -  Unchecked Exceptions (run-time exceptions): `RuntimeException`, NullPointerException, ArrayIndexOutOfBoundException, IllegalArgumentException, IllegalStateException, NumberFormatException, ArithmeticException.
    -  Ducking exceptions: means allowing the exception to propagate up the call stack without catching it in the current scope. The calling function or the runtime must handle the exception.
 - Example:
