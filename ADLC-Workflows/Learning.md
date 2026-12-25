@@ -8,7 +8,6 @@
 - [Basics](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#basics)
 - [OOPs](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#object-oriented-programming-oop)
 - [Exceptions](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#exception-handling)
-- [Collections](https://github.com/kvinay7/interview-preparation/blob/main/Java.md#collections-framework)
 
 **Advance Java**
 - Collections & Generics
