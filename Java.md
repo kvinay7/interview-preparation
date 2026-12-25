@@ -45,7 +45,7 @@ Java is a general-purpose, class-based, object-oriented, high-level programming 
 - **Simplicity:** Java's syntax is designed to be easy to learn, write and maintain code.
 - **Platform Independent:** Java code is compiled into bytecode (platform-independent code), which runs on the JVM. This abstraction allows the same bytecode to execute on any platform that has a compatible JVM, achieving true platform independence.
 - **Portability:** "Write Once, Run Anywhere" (WORA) emphasizes its design for cross-platform compatability and architecture-neutral.
-- **Security:** Java provides robust security features like bytecode verification, a security manager, and sandboxing to protect against security threats.
+- **Security:** Java provides robust security features like bytecode verification, classloader delegation, and OS/container isolation to protect against security threats.
 - **High Performance:** Java uses Just-In-Time (JIT) compilation to optimize performance by compiling bytecode to machine code at runtime.
 - **Dynamic Linking:** Classes are linked at runtime rather than at compile time. This allows Java programs to load classes dynamically, ensuring better flexibility and scalability.
 - **Robustness:** Java's strong memory management, type checking, and exception handling make it a reliable language for building robust applications.
@@ -68,6 +68,7 @@ Java is a general-purpose, class-based, object-oriented, high-level programming 
 An identifier is the name used to identify a variable & method (CamelCase), class & interface (PascalCase), constants (UPPER_CASE, UC) or any other user-defined item in the program.
 - The first character must be a letter (A-Z or a-z), a dollar sign $, or an underscore _. It cannot be a digit (0-9).
 - Identifiers are case-sensitive and cannot be the keywords(50) or literals.
+- Underscores only go between digits in source code (e.g., `1_000_000`), not at the start/end, next to `.`, or before `L`/`f`/`d`; `Integer.parseInt("1_000")` still throws `NumberFormatException`.
 
 ## Variables and Data Types:
 A variable is a container for storing data values and Data types define the type of data that can be stored in a variable.
@@ -82,6 +83,7 @@ A variable is a container for storing data values and Data types define the type
   - **long:** default - 0L and size - 8 bytes
   - **float:** default - 0.0f (%f) and size - 4 bytes, Single-precision (6–7 decimal digits)
   - **double:** default - 0.0d (%f) and size - 8 bytes, Double-precision (15–16 decimal digits)
+  - **BigDecimal:** never use `float/double` for money.
 
 - **Type Casting:**
   - Implicit/Widening: automatically converts smaller data type to larger.
@@ -190,6 +192,72 @@ It is a programming paradigm that organizes software design around objects, whic
 - **Methods & Functions:** Methods belong to a class or an object and have access to its data members, while functions are standalone. Java does not have standalone functions like some other languages. Every block of reusable code must be defined inside a class, making them methods.
 - **Constructor:** It is used to initialize the state of an object when it is created. It has the same name as the class and doesn't have any return type but can use 'return' for exiting from the constructor.
 
+```java
+import java.util.List;
+import java.util.Objects;
+
+// Immutability via final class, private final fields, and defensive copies
+public final class OrderContract {
+
+    private final String orderId;
+    private final long amountCents;
+    private final List<String> itemCodes;
+
+    public OrderContract(String orderId, long amountCents, List<String> itemCodes) {
+        // Fail fast on invalid contract inputs
+        this.orderId = Objects.requireNonNull(orderId, "orderId must not be null");
+        if (amountCents < 0) {
+            throw new IllegalArgumentException("amountCents must be >= 0");
+        }
+        this.amountCents = amountCents;
+
+        // Defensive copy: prevents callers from mutating internal state after construction.
+        // List.copyOf also rejects null elements and returns an unmodifiable list.
+        this.itemCodes = itemCodes == null ? List.of() : List.copyOf(itemCodes);
+    }
+
+    public String getOrderId() {
+        return orderId;
+    }
+
+    public long getAmountCents() {
+        return amountCents;
+    }
+
+    public List<String> getItemCodes() {
+        // Already unmodifiable, so external code cannot add/remove/set elements
+        return itemCodes;
+    }
+
+    /**
+     * Contract guarantees:
+     * - Reflexive: x.equals(x) is true
+     * - Symmetric: x.equals(y) == y.equals(x) (safe because class is final)
+     * - Transitive: x.equals(y) && y.equals(z) => x.equals(z)
+     * - Consistent: repeated calls return the same result if fields are unchanged
+     * - Null-safe: x.equals(null) is false
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof OrderContract other)) return false;
+        return amountCents == other.amountCents
+                && orderId.equals(other.orderId)
+                && itemCodes.equals(other.itemCodes);
+    }
+
+    /**
+     * Contract guarantee:
+     * - Equal objects MUST return the same hashCode().
+     * - Uses the exact same fields as equals() (do not mutate these fields for HashMap/HashSet keys).
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(orderId, amountCents, itemCodes);
+    }
+}
+```
+
 ### Stack vs Heap memory:
 
 | **Aspect**                 | **Stack Memory**                                         | **Heap Memory**                                           |
@@ -295,7 +363,7 @@ Non-access modifiers are don't control access level, but provides other funtiona
 
 | Modifier      | Applicable To        | Description                                                                 |
 |---------------|----------------------|-----------------------------------------------------------------------------|
-| `final`       | Class, Method, Field | Prevents inheritance, method overriding, and reassignment of fields.        |
+| `final`       | Class, Method, Field | Prevents inheritance, method overriding, and reassignment of fields. `private final` on a collection/array reference does not stop callers from mutating its contents.       |
 | `abstract`    | Class, Method        | Declares incomplete classes and methods.                                    |
 | `static`      | Field, Method (can't override)        | Belongs to class rather than an instance. Used to refer common property.    |
 | `synchronized`| Method               | Restricts method access to one thread at a time.                            |
@@ -700,8 +768,8 @@ The primary purpose of `Optional` is to represent the possibility of absence of 
 - **Exception:** is an unwanted or unexpected event, which occurs during the execution of program, i.e. at run-time, that disrupts the normal flow of the program's instructions. Ex: Invalid user input, device failure, loss of network connection, physical limitations (out of disk memory), code errors, opening an unavailable file.
   
 -  **Exception Handling:** It is a mechanism to handle runtime errors such as ClassNotFoundException, IOException, SQLException, etc. If an exception has occured, the method creates an object known as exception object and hand it off to the JVM is called throwing an exception. The uncaught exceptions are automatically caught and handled by the java built-in exception handler.
-   -  Checked Exceptions (compile-time exceptions): IOException, SQLException, ClassNotFoundException, FileNotFoundException, DataAccessException, InstantiationException.
-   -  Unchecked Exceptions (run-time exceptions): NullPointerException, ArrayIndexOutOfBoundException, IllegalArgumentException, IllegalStateException, NumberFormatException, ArithmeticException.
+   -  Checked Exceptions (compile-time exceptions): `Exception`, IOException, SQLException, ClassNotFoundException, FileNotFoundException, DataAccessException, InstantiationException.
+   -  Unchecked Exceptions (run-time exceptions): `RuntimeException`, NullPointerException, ArrayIndexOutOfBoundException, IllegalArgumentException, IllegalStateException, NumberFormatException, ArithmeticException.
    -  Ducking exceptions: means allowing the exception to propagate up the call stack without catching it in the current scope. The calling function or the runtime must handle the exception.
 - Example:
    ```java
@@ -714,7 +782,7 @@ The primary purpose of `Optional` is to represent the possibility of absence of 
 
        class ResourceExample {
          @Override
-         protected void finalize() throws Throwable { // finalize() is used for cleanup tasks before an object is destroyed by the garbage collector. However, due to its unpredictable behavior, performance issues, and potential memory leaks, finalize() was deprecated in Java 9 and removed in Java 18.
+         protected void finalize() throws Throwable { // Throwable is the root; finalize() is used for cleanup tasks before an object is destroyed by the garbage collector. However, due to its unpredictable behavior, performance issues, and potential memory leaks, finalize() was deprecated in Java 9 and removed in Java 18.
             System.out.println("Finalize called for cleanup.");
          }
        }
